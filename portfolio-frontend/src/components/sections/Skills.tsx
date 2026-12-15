@@ -1,5 +1,17 @@
-import { BarChart3, Database, Zap, PackageCheck, GitBranch, Code2, Flame, Network, FileJson } from 'lucide-react'
+import { useState } from 'react'
+import {
+  BarChart3,
+  Database,
+  Zap,
+  PackageCheck,
+  GitBranch,
+  Code2,
+  Flame,
+  Network,
+  FileJson,
+} from 'lucide-react'
 import { motion } from 'framer-motion'
+import TiltCard from '../ui/TiltCard'
 
 const skillGroups = [
   {
@@ -60,6 +72,14 @@ const skillGroups = [
 ]
 
 export default function Skills() {
+  const [selectedGroup, setSelectedGroup] = useState<string>('All')
+  const [selectedSkill, setSelectedSkill] = useState<string | null>(null)
+
+  const visibleGroups =
+    selectedGroup === 'All'
+      ? skillGroups
+      : skillGroups.filter((g) => g.name === selectedGroup)
+
   return (
     <section id="skills" className="section relative">
       <div className="max-w-7xl mx-auto">
@@ -69,49 +89,106 @@ export default function Skills() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true, amount: 0.3 }}
-          className="mb-16"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12"
         >
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-balance mb-4">
-            Technical Expertise
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-primary via-secondary to-tertiary rounded-full" />
+          <div>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-balance mb-4">
+              Technical Expertise
+            </h2>
+            <div className="w-20 h-1 bg-gradient-to-r from-primary via-secondary to-tertiary rounded-full" />
+          </div>
+
+          {/* Category Filter Pills */}
+          <div
+            role="tablist"
+            aria-label="Filter skill categories"
+            className="flex flex-wrap gap-2 p-1.5 bg-card/80 backdrop-blur-md border border-border/70 rounded-2xl w-fit"
+          >
+            {['All', ...skillGroups.map((g) => g.name)].map((cat) => {
+              const isActive = selectedGroup === cat
+              return (
+                <button
+                  key={cat}
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setSelectedGroup(cat)}
+                  className={`relative px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-xl transition-colors ${
+                    isActive ? 'text-white' : 'text-text-secondary hover:text-text'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="skills-filter-pill"
+                      transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                      className="absolute inset-0 bg-primary rounded-xl shadow-md shadow-primary/25"
+                    />
+                  )}
+                  <span className="relative z-10">{cat}</span>
+                </button>
+              )
+            })}
+          </div>
         </motion.div>
 
         {/* Skills Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {skillGroups.map((group, groupIndex) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {visibleGroups.map((group, groupIndex) => (
             <motion.div
-              key={groupIndex}
-              initial={{ opacity: 0, y: 30 }}
+              key={group.name}
+              layout
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: groupIndex * 0.1 }}
-              viewport={{ once: true, amount: 0.3 }}
-              className="bg-card border border-border/50 rounded-2xl p-6 transition-all duration-300 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1"
+              transition={{ duration: 0.5, delay: groupIndex * 0.08 }}
+              viewport={{ once: true, amount: 0.2 }}
+              className="h-full"
             >
-              {/* Group Header */}
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-3 bg-primary/10 rounded-xl text-primary">
-                  <group.icon size={20} />
+              <TiltCard className="p-6">
+                {/* Group Header */}
+                <div className="flex items-center justify-between gap-3 mb-6">
+                  <div className="flex items-center gap-3">
+                    <div className="p-3 bg-primary/10 border border-primary/20 rounded-xl text-primary">
+                      <group.icon size={20} />
+                    </div>
+                    <h3 className="text-lg sm:text-xl font-bold text-text">{group.name}</h3>
+                  </div>
+                  <span className="text-xs font-mono text-text-muted">
+                    {group.skills.length}
+                  </span>
                 </div>
-                <h3 className="text-xl font-bold text-text">{group.name}</h3>
-              </div>
 
-              {/* Skills List */}
-              <div className="space-y-3">
-                {group.skills.map((skill, skillIndex) => (
-                  <motion.div
-                    key={skillIndex}
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.3, delay: groupIndex * 0.1 + skillIndex * 0.05 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    className="flex items-center gap-3 px-4 py-3 bg-surface rounded-xl hover:bg-surface hover:border-border transition-colors cursor-default"
-                  >
-                    <skill.icon size={16} className="text-text-secondary shrink-0" />
-                    <span className="font-medium text-text">{skill.name}</span>
-                  </motion.div>
-                ))}
-              </div>
+                {/* Interactive Skills List */}
+                <div className="flex flex-wrap gap-2.5">
+                  {group.skills.map((skill) => {
+                    const isSelected = selectedSkill === skill.name
+                    return (
+                      <motion.button
+                        key={skill.name}
+                        type="button"
+                        onClick={() =>
+                          setSelectedSkill((prev) =>
+                            prev === skill.name ? null : skill.name
+                          )
+                        }
+                        whileHover={{ y: -2, scale: 1.03 }}
+                        whileTap={{ scale: 0.96 }}
+                        className={`flex items-center gap-2 px-3.5 py-2 rounded-xl border text-sm font-medium transition-all ${
+                          isSelected
+                            ? 'bg-primary/15 border-primary text-primary shadow-md shadow-primary/15'
+                            : 'bg-surface/90 border-border/60 text-text hover:border-primary/40 hover:text-primary'
+                        }`}
+                      >
+                        <skill.icon
+                          size={15}
+                          className={
+                            isSelected ? 'text-primary' : 'text-text-secondary'
+                          }
+                        />
+                        <span>{skill.name}</span>
+                      </motion.button>
+                    )
+                  })}
+                </div>
+              </TiltCard>
             </motion.div>
           ))}
         </div>

@@ -1,5 +1,6 @@
 import { ExternalLink, GraduationCap, BookOpen, Code2 } from 'lucide-react'
 import { motion } from 'framer-motion'
+import TiltCard from '../ui/TiltCard'
 
 const education = [
   {
@@ -64,8 +65,9 @@ export default function Education() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
               viewport={{ once: true, amount: 0.3 }}
-              className="bg-card border border-border/50 rounded-2xl p-6 md:p-8 transition-all duration-300 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 flex flex-col"
+              className="h-full"
             >
+              <TiltCard className="p-6 md:p-8 flex flex-col">
               {/* Icon */}
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-3 bg-primary/10 rounded-xl text-primary">
@@ -104,11 +106,12 @@ export default function Education() {
                 href={item.credential}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 px-4 py-2 bg-surface border border-border/50 rounded-lg text-sm font-medium text-text-secondary hover:text-primary hover:border-primary transition-all"
+                className="mt-6 inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-surface border border-border/60 rounded-xl text-sm font-medium text-text-secondary hover:text-primary hover:border-primary transition-all"
               >
                 <ExternalLink size={14} />
                 Verification
               </a>
+              </TiltCard>
             </motion.div>
           ))}
         </div>

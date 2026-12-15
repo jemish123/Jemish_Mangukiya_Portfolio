@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { BarChart3, Database, Globe, Zap } from 'lucide-react'
 import { motion, useInView } from 'framer-motion'
+import TiltCard from '../ui/TiltCard'
 
 interface CounterProps {
   end: number
@@ -126,16 +127,16 @@ interface CounterCardProps {
 
 function CounterCard({ icon, value, label }: CounterCardProps) {
   return (
-    <div className="bg-card border border-border/50 rounded-2xl p-6 group h-full transition-all duration-300 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1">
-      <div className="flex flex-col items-start gap-4">
+    <TiltCard className="p-6 group">
+      <div className="flex flex-col items-start gap-4 h-full">
         <div className="p-3 bg-primary/10 rounded-xl text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300">
           {icon}
         </div>
-        <div>
+        <div className="mt-auto">
           <div className="text-3xl md:text-4xl font-bold text-text mb-2">{value}</div>
           <p className="text-text-secondary text-sm">{label}</p>
         </div>
       </div>
-    </div>
+    </TiltCard>
   )
 }

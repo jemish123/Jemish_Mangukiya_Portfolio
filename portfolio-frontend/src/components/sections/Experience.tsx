@@ -1,5 +1,6 @@
 import { CheckCircle2, MapPin } from 'lucide-react'
 import { motion } from 'framer-motion'
+import TiltCard from '../ui/TiltCard'
 
 const experiences = [
   {
@@ -74,7 +75,7 @@ export default function Experience() {
                     isLeft ? 'md:col-start-1 md:pr-4' : 'md:col-start-2 md:pl-4'
                   }`}
                 >
-                  <div className="card p-6 md:p-8">
+                  <TiltCard intensity={6} className="p-6 md:p-8">
                     {/* Company Header */}
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
                       <h3 className="text-xl md:text-2xl font-bold text-text">{experience.role}</h3>
@@ -100,7 +101,7 @@ export default function Experience() {
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </TiltCard>
                 </div>
               </motion.div>
             )
