@@ -45,7 +45,7 @@ const projects: Project[] = [
     ],
     technologyStack: ['Excel', 'Google Sheets', 'Pivot Tables', 'Data Analysis', 'Data Visualization'],
     visualClass: 'analytics-dashboard',
-    githubUrl: 'https://github.com/jemish-mangukiya?tab=repositories&q=IT+Support+Ticket',
+    githubUrl: 'https://github.com/jemish123?tab=repositories&q=IT+Support+Ticket',
   },
   {
     id: 2,
@@ -66,7 +66,7 @@ const projects: Project[] = [
     ],
     technologyStack: ['SQL', 'DBeaver', 'MySQL / PostgreSQL', 'Data Analysis'],
     visualClass: 'sports-analytics',
-    githubUrl: 'https://github.com/jemish-mangukiya?tab=repositories&q=RCB',
+    githubUrl: 'https://github.com/jemish123?tab=repositories&q=RCB',
   },
   {
     id: 3,
@@ -86,7 +86,7 @@ const projects: Project[] = [
     ],
     technologyStack: ['Python', 'Odoo ERP', 'PostgreSQL', 'REST APIs', 'XML-RPC', 'Xero'],
     visualClass: 'workflow-automation',
-    githubUrl: 'https://github.com/jemish-mangukiya?tab=repositories&q=ERP',
+    githubUrl: 'https://github.com/jemish123?tab=repositories&q=ERP',
   },
 ]
 

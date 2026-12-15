@@ -127,7 +127,7 @@ export default function Navigation({
 
               {/* Download Resume */}
               <a
-                href="https://github.com/jemish-mangukiya/Jemish_Mangukiya_Resume/raw/main/Jemish_Mangukiya_Resume.pdf"
+                href="https://github.com/jemish123/Jemish_Mangukiya_Portfolio/blob/main/Jemish_Mangukiya_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-sm font-medium bg-primary/10 text-primary border border-primary/30 rounded-xl hover:bg-primary hover:text-white transition-all"
@@ -213,7 +213,7 @@ export default function Navigation({
 
                   <div className="pt-6 border-t border-border mt-6">
                     <a
-                      href="https://github.com/jemish-mangukiya/Jemish_Mangukiya_Resume/raw/main/Jemish_Mangukiya_Resume.pdf"
+                      href="https://github.com/jemish123/Jemish_Mangukiya_Portfolio/blob/main/Jemish_Mangukiya_Resume.pdf"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white rounded-xl font-semibold hover:bg-primaryLight transition-all w-full"

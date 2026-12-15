@@ -98,7 +98,7 @@ export default function Contact() {
           {/* GitHub Card */}
           <TiltCard className="p-6 group text-center">
             <a
-              href="https://github.com/jemish-mangukiya"
+              href="https://github.com/jemish123"
               target="_blank"
               rel="noopener noreferrer"
               className="block p-4 bg-surface rounded-xl text-text-secondary group-hover:text-primary transition-all w-fit mx-auto mb-4 group-hover:scale-105"
@@ -107,7 +107,7 @@ export default function Contact() {
             </a>
             <div className="font-semibold text-text mb-2">GitHub</div>
             <a
-              href="https://github.com/jemish-mangukiya"
+              href="https://github.com/jemish123"
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm text-primary hover:text-primaryLight transition-colors"

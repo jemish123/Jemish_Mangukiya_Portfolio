@@ -218,7 +218,7 @@ export default function Hero() {
               className="flex items-center justify-center lg:justify-start gap-4"
             >
               <a
-                href="https://github.com/jemish-mangukiya"
+                href="https://github.com/jemish123"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 bg-card/80 backdrop-blur-sm border border-border/70 rounded-xl hover:border-primary/50 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 group"
