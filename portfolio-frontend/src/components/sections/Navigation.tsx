@@ -9,16 +9,21 @@ interface NavigationProps {
   mobileMenuOpen: boolean
   onMobileMenuToggle: () => void
   onCloseMobileMenu: () => void
+  authenticated: boolean
 }
 
 const sections = [
-  { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Education', href: '#education' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'Home', href: '#/', component: 'HomePage' },
+  { name: 'About', href: '#/about', component: 'AboutPage' },
+  { name: 'Experience', href: '#/experience', component: 'ExperiencePage' },
+  { name: 'Projects', href: '#/projects', component: 'ProjectsPage' },
+  { name: 'Skills', href: '#/skills', component: 'SkillsPage' },
+  { name: 'Education', href: '#/education', component: 'EducationPage' },
+  { name: 'Contact', href: '#/contact', component: 'ContactPage' },
+]
+
+const adminSections = [
+  { name: 'Analytics', href: '#/analytics', component: 'AnalyticsPage' },
 ]
 
 export default function Navigation({
@@ -28,6 +33,7 @@ export default function Navigation({
   mobileMenuOpen,
   onMobileMenuToggle,
   onCloseMobileMenu,
+  authenticated,
 }: NavigationProps) {
   const [activeSection, setActiveSection] = useState('Home')
   const [scrollProgress, setScrollProgress] = useState(0)
@@ -39,21 +45,55 @@ export default function Navigation({
     const progress = docHeight > 0 ? Math.min((scrollY / docHeight) * 100, 100) : 0
     setScrollProgress(progress)
 
+    const currentHash = window.location.hash || '#/'
+
     for (const section of sections) {
-      const element = document.querySelector(section.href)
-      if (element) {
-        const rect = element.getBoundingClientRect()
-        if (rect.top <= 160 && rect.bottom >= 160) {
-          setActiveSection(section.name)
-          break
-        }
+      if (section.href === currentHash) {
+        setActiveSection(section.name)
+        break
+      }
+    }
+    // Also check admin sections
+    for (const section of adminSections) {
+      if (section.href === currentHash) {
+        setActiveSection(section.name)
+        break
       }
     }
   }, [scrollY])
 
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href)
-    element?.scrollIntoView({ behavior: 'smooth' })
+  // Update active section on hash change (client-side navigation)
+  useEffect(() => {
+    const updateActiveSection = () => {
+      const currentHash = window.location.hash || '#/'
+
+      for (const section of sections) {
+        if (section.href === currentHash) {
+          setActiveSection(section.name)
+          return
+        }
+      }
+      // Also check admin sections
+      for (const section of adminSections) {
+        if (section.href === currentHash) {
+          setActiveSection(section.name)
+          return
+        }
+      }
+      // Default to Home
+      setActiveSection('Home')
+    }
+
+    window.addEventListener('hashchange', updateActiveSection)
+
+    // Initial call
+    updateActiveSection()
+
+    return () => window.removeEventListener('hashchange', updateActiveSection)
+  }, [])
+
+  const navigateTo = (href: string) => {
+    window.location.hash = href
     onCloseMobileMenu()
   }
 
@@ -77,10 +117,10 @@ export default function Navigation({
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
             <a
-              href="#home"
+              href="#/"
               onClick={(e) => {
                 e.preventDefault()
-                scrollToSection('#home')
+                navigateTo('#/')
               }}
               className="text-xl font-bold tracking-tight gradient-text"
             >
@@ -95,7 +135,7 @@ export default function Navigation({
                   href={section.href}
                   onClick={(e) => {
                     e.preventDefault()
-                    scrollToSection(section.href)
+                    navigateTo(section.href)
                   }}
                   className={`text-sm font-medium transition-colors relative py-1 ${
                     activeSection === section.name
@@ -112,6 +152,24 @@ export default function Navigation({
                   )}
                 </a>
               ))}
+              {/* Analytics - admin only */}
+              {authenticated && (
+                <a
+                  key="analytics"
+                  href="#/analytics"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    navigateTo('#/analytics')
+                  }}
+                  className={`text-sm font-medium transition-colors relative py-1 px-3 py-2 rounded-xl border border-primary/30 ${
+                    activeSection === 'Analytics'
+                      ? 'text-primary bg-primary/10 border-primary/50'
+                      : 'text-text-secondary hover:text-text'
+                  }`}
+                >
+                  Analytics
+                </a>
+              )}
             </div>
 
             {/* Right Actions */}
@@ -127,9 +185,8 @@ export default function Navigation({
 
               {/* Download Resume */}
               <a
-                href="https://github.com/jemish123/Jemish_Mangukiya_Portfolio/blob/main/Jemish_Mangukiya_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="https://raw.githubusercontent.com/jemish123/Jemish_Mangukiya_Portfolio/main/Jemish_Mangukiya_Resume.pdf"
+                download="Jemish_Mangukiya_Resume.pdf"
                 className="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-sm font-medium bg-primary/10 text-primary border border-primary/30 rounded-xl hover:bg-primary hover:text-white transition-all"
               >
                 <Download size={16} />
@@ -173,10 +230,10 @@ export default function Navigation({
                 <div className="flex flex-col h-full p-6">
                   <div className="flex items-center justify-between mb-8">
                     <a
-                      href="#home"
+                      href="#/"
                       onClick={(e) => {
                         e.preventDefault()
-                        scrollToSection('#home')
+                        navigateTo('#/')
                       }}
                       className="text-xl font-bold gradient-text"
                     >
@@ -198,7 +255,7 @@ export default function Navigation({
                         href={section.href}
                         onClick={(e) => {
                           e.preventDefault()
-                          scrollToSection(section.href)
+                          navigateTo(section.href)
                         }}
                         className={`text-base font-medium py-3 px-4 rounded-xl transition-colors ${
                           activeSection === section.name
@@ -209,13 +266,30 @@ export default function Navigation({
                         {section.name}
                       </a>
                     ))}
+                    {/* Analytics - admin only */}
+                    {authenticated && (
+                      <a
+                        key="analytics"
+                        href="/analytics"
+                        onClick={(e) => {
+                          e.preventDefault()
+                          navigateTo('/analytics')
+                        }}
+                        className={`text-base font-medium py-3 px-4 rounded-xl transition-colors ${
+                          activeSection === 'Analytics'
+                            ? 'bg-primary/15 text-primary border border-primary/20'
+                            : 'text-text-secondary hover:text-text hover:bg-surface'
+                        }`}
+                      >
+                        Analytics
+                      </a>
+                    )}
                   </div>
 
                   <div className="pt-6 border-t border-border mt-6">
                     <a
-                      href="https://github.com/jemish123/Jemish_Mangukiya_Portfolio/blob/main/Jemish_Mangukiya_Resume.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href="https://raw.githubusercontent.com/jemish123/Jemish_Mangukiya_Portfolio/main/Jemish_Mangukiya_Resume.pdf"
+                      download="Jemish_Mangukiya_Resume.pdf"
                       className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white rounded-xl font-semibold hover:bg-primaryLight transition-all w-full"
                     >
                       <Download size={18} />

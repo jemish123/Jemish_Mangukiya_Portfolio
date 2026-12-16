@@ -1,5 +1,5 @@
-import { MessageCircle, Mail, Github, Linkedin, Copy, Check, ArrowRight, Send } from 'lucide-react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { Mail, Github, Linkedin, Copy, Check, ArrowRight, Send } from 'lucide-react'
+import { motion } from 'framer-motion'
 import { useState } from 'react'
 import TiltCard from '../ui/TiltCard'
 
@@ -55,7 +55,16 @@ export default function Contact() {
             <div className="font-semibold text-text mb-2">{email}</div>
             <div className="flex items-center justify-center gap-2">
               <button
-                onClick={() => window.location.href = `mailto:${email}`}
+                onClick={() => {
+                  const subject = encodeURIComponent('Portfolio Inquiry - Data Analysis')
+                  const body = encodeURIComponent(
+                    `Hi Jemish,\n\nI came across your portfolio and would like to discuss a potential project.\n\nBest regards,\n`
+                  )
+                  window.open(
+                    `https://mail.google.com/mail/?view=compose&to=${email}&subject=${subject}&body=${body}`,
+                    '_blank'
+                  )
+                }}
                 className="text-sm text-primary hover:text-primaryLight transition-colors"
               >
                 Send Email

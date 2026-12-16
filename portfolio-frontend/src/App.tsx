@@ -1,17 +1,21 @@
 import { useState, useEffect } from 'react'
 import Navigation from './components/sections/Navigation'
-import Hero from './components/sections/Hero'
-import About from './components/sections/About'
-import Experience from './components/sections/Experience'
-import Projects from './components/sections/Projects'
-import Skills from './components/sections/Skills'
-import Education from './components/sections/Education'
-import Contact from './components/sections/Contact'
+import { AuthProvider, useAuth } from './context/AuthContext'
+import HomePage from './pages/HomePage'
+import AboutPage from './pages/AboutPage'
+import ExperiencePage from './pages/ExperiencePage'
+import ProjectsPage from './pages/ProjectsPage'
+import SkillsPage from './pages/SkillsPage'
+import EducationPage from './pages/EducationPage'
+import AnalyticsAdmin from './components/sections/AnalyticsAdmin'
+import ContactPage from './pages/ContactPage'
 
-function App() {
+function AppContent() {
+  const { authenticated } = useAuth()
   const [scrollY, setScrollY] = useState(0)
   const [theme, setTheme] = useState<'dark' | 'light'>('dark')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [hash, setHash] = useState(window.location.hash)
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY)
@@ -40,7 +44,17 @@ function App() {
     return () => mediaQuery.removeEventListener('change', handleMediaChange)
   }, [])
 
-  const toggleTheme = () => setTheme(prev => prev === 'dark' ? 'light' : 'dark')
+  useEffect(() => {
+    const handleHashChange = () => {
+      setHash(window.location.hash)
+    }
+
+    window.addEventListener('hashchange', handleHashChange)
+
+    return () => window.removeEventListener('hashchange', handleHashChange)
+  }, [])
+
+  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
 
   return (
     <div className="min-h-screen bg-texture overflow-x-hidden">
@@ -49,19 +63,29 @@ function App() {
         theme={theme}
         toggleTheme={toggleTheme}
         mobileMenuOpen={mobileMenuOpen}
-        onMobileMenuToggle={() => setMobileMenuOpen(prev => !prev)}
+        onMobileMenuToggle={() => setMobileMenuOpen((prev) => !prev)}
         onCloseMobileMenu={() => setMobileMenuOpen(false)}
+        authenticated={authenticated}
       />
       <main>
-        <Hero />
-        <About />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Education />
-        <Contact />
+        {hash === '#/about' && <AboutPage />}
+        {hash === '#/experience' && <ExperiencePage />}
+        {hash === '#/projects' && <ProjectsPage />}
+        {hash === '#/skills' && <SkillsPage />}
+        {hash === '#/education' && <EducationPage />}
+        {hash === '#/analytics' && <AnalyticsAdmin />}
+        {hash === '#/contact' && <ContactPage />}
+        {(hash === '' || hash === '#/') && <HomePage />}
       </main>
     </div>
+  )
+}
+
+function App() {
+  return (
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
   )
 }
 

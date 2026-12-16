@@ -42,8 +42,6 @@ function Counter({ end, suffix = '', duration = 2 }: CounterProps) {
 }
 
 export default function About() {
-  const [animatedClass, setAnimatedClass] = useState('')
-
   return (
     <section id="about" className="section relative">
       <div className="max-w-7xl mx-auto">

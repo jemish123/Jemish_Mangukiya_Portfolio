@@ -198,14 +198,13 @@ export default function Hero() {
               variants={itemVariants}
               className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10"
             >
-              <a href="#projects" className="btn btn-primary group w-full sm:w-auto">
+              <a href="#/projects" className="btn btn-primary group w-full sm:w-auto">
                 Explore My Work
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </a>
               <a
-                href="https://github.com/jemish-mangukiya/Jemish_Mangukiya_Resume/raw/main/Jemish_Mangukiya_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="https://raw.githubusercontent.com/jemish123/Jemish_Mangukiya_Portfolio/main/Jemish_Mangukiya_Resume.pdf"
+                download="Jemish_Mangukiya_Resume.pdf"
                 className="btn btn-secondary w-full sm:w-auto"
               >
                 Download Resume
@@ -374,7 +373,7 @@ export default function Hero() {
 
       {/* Scroll Indicator */}
       <motion.a
-        href="#about"
+        href="#/about"
         aria-label="Scroll to About section"
         initial={{ opacity: 0 }}
         animate={shouldReduceMotion ? { opacity: 1 } : { y: [0, 6, 0], opacity: [0.5, 1, 0.5] }}
